@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>FinSight</title>
+<input id="symbol" value="FPT">
+<button id="btn">Xem</button>
+<p id="msg"></p>
+<div id="chart" style="height:400px"></div>
+
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<script>
+  const chart = LightweightCharts.createChart(
+    document.getElementById('chart'), { autoSize: true })
+  const series = chart.addCandlestickSeries()
+  const msg = document.getElementById('msg')
+
+  async function load() {
+    const symbol = document.getElementById('symbol').value.trim()
+    msg.textContent = 'Đang tải...'
+    const res = await fetch('/api/stocks/' + symbol + '/history')
+    if (!res.ok) return msg.textContent = 'Không lấy được dữ liệu'
+    const data = await res.json()
+    series.setData(data.history.map(d => ({ ...d, time: d.time.slice(0, 10) })))
+    chart.timeScale().fitContent()
+    msg.textContent = data.company.name ?? symbol.toUpperCase()
+  }
+
+  document.getElementById('btn').onclick = load
+  load()
+</script>
