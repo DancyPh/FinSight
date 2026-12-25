@@ -18,6 +18,7 @@ export default function Screener({onSelect}: {onSelect: (symbol: string) => void
       })
       .then((data: Row[]) => {
         if (!active) return
+        
         setRows(data)
         setStatus(data.length ? `${data.length} mã` : 'Không có mã nào phù hợp')
       })
@@ -61,3 +62,4 @@ export default function Screener({onSelect}: {onSelect: (symbol: string) => void
     </section>
   )
 }
+
