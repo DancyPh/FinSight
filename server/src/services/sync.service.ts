@@ -2,6 +2,7 @@
 import {vn} from 'vnstock-js'
 import {syncHistory} from './price.service.js'
 
+// lay du lieu lich su cua cac co phieu trong VN30
 export async function syncVN30(){
     // tao danh sach cac co phieu trong VN30
     const list = await vn.symbols({group: 'VN30'});
