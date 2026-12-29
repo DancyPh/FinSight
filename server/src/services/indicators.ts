@@ -10,5 +10,6 @@ export function computeSignal(rows: { close: number; volume: number }[]) {
     close: last!.close,
     ma20: Math.round(ma20),
     volumeRatio: +(last!.volume / avgVolume).toFixed(2),
+    changePct: +((last!.close / rows[1]!.close - 1) * 100).toFixed(2),
   }
 }

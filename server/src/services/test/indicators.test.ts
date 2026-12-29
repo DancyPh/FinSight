@@ -10,6 +10,6 @@ describe('computeSignal', () => {
 
   it('tinh MA20 gom phien moi nhat, khoi luong thi khong', () => {
     const rows = [{ close: 120, volume: 1500 }, ...older]
-    expect(computeSignal(rows)).toEqual({ close: 120, ma20: 101, volumeRatio: 1.5 })
+    expect(computeSignal(rows)).toEqual({ close: 120, ma20: 101, volumeRatio: 1.5, changePct: 20 })
   })
 })
