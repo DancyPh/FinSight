@@ -18,3 +18,11 @@ model DailyPrice {
 
   @@id([symbol, date])
 }
+
+model Company {
+  symbol    String   @id
+  name      String
+  industry  String?
+  profile   String?
+  updatedAt DateTime @updatedAt
+}

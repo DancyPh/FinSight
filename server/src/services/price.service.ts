@@ -1,9 +1,9 @@
 import { prisma } from '../db.js'
-import { getHistory } from './stock.service.js'
+import { fetchHistory  } from './stock.service.js'
 
 // tai du lieu lich su cua mot co phieu vao database
 export async function syncHistory(symbol: string) {
-  const bars = await getHistory(symbol)
+  const bars = await fetchHistory(symbol)
 
   for (const b of bars) {
     const date = new Date(b.time.slice(0, 10))
