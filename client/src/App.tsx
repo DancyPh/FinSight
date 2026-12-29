@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createChart, CandlestickSeries, LineSeries, HistogramSeries } from 'lightweight-charts'
 import Screener from './components/Screener'
+import Account from './components/Account'
 
 type Bar = { time: string; open: number; high: number; low: number; close: number; volume: number }
 
@@ -68,6 +69,7 @@ export default function App() {
 
   return (
     <>
+      <Account symbol={symbol} onSelect={setSymbol} />
       <h2>{shown || symbol}</h2>
       {error && <p role="alert">{error}</p>}
       <div ref={box} style={{ height: 400 }} />
