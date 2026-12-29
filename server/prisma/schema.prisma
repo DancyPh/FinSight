@@ -26,3 +26,18 @@ model Company {
   profile   String?
   updatedAt DateTime @updatedAt
 }
+
+model User {
+  id           Int         @id @default(autoincrement())
+  email        String      @unique
+  passwordHash String
+  watchlist    Watchlist[]
+}
+
+model Watchlist {
+  userId Int
+  symbol String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, symbol])
+}
