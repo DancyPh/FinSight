@@ -1,0 +1,21 @@
+name: Sync VN30
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 8 * * 1-5'   # 15:30 gio VN
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npx tsx src/sync.ts
